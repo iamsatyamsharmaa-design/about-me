@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A surprise for you</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden; background: #0b1026; color: white; font-family: sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; }
+  button { font-size: 90px; background: none; border: none; cursor: pointer; animation: shake 1s infinite; }
+  h1 { color: #ffd166; padding: 0 20px; }
+  .spark { position: fixed; width: 8px; height: 8px; border-radius: 50%; }
+  @keyframes shake { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+</style>
+</head>
+<body>
+<div id="box">
+  <button onclick="openGift()">🎁</button>
+  <p>Tap your gift</p>
+</div>
+<script>
+  const name = new URLSearchParams(location.search).get("name") || "Friend";
+
+  function openGift() {
+    const box = document.getElementById("box");
+    box.innerHTML = "<h1></h1><p>May 2027 bring you joy, health and success ✨</p>";
+    box.querySelector("h1").textContent = "Happy New Year, " + name + "! 🎉";
+    firework();
+    setInterval(firework, 700);
+  }
+
+  function firework() {
+    const x = Math.random() * innerWidth;
+    const y = Math.random() * innerHeight;
+    const color = "hsl(" + Math.random() * 360 + ", 100%, 65%)";
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.style.background = color;
+      document.body.appendChild(s);
+      const a = i / 30 * 2 * Math.PI;
+      s.animate([
+        { transform: "translate(0, 0)", opacity: 1 },
+        { transform: "translate(" + Math.cos(a) * 120 + "px, " + Math.sin(a) * 120 + "px)", opacity: 0 }
+      ], 1000).onfinish = () => s.remove();
+    }
+  }
+</script>
+</body>
+</html>
