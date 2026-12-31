@@ -1,2 +1,12 @@
-# about-me
-My first GitHub project: a page about me
+# Hi, I'm Satyam 👋
+
+I'm learning to use GitHub.
+
+## My interests
+
+- Photo Editing
+- Video Editing 
+
+## My goal
+
+I want to build my first website.
